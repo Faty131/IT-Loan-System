@@ -4,31 +4,39 @@ import ma.chaima.msmateriel.DTOs.CreateMaterielRequestDTO;
 import ma.chaima.msmateriel.DTOs.MaterielRequestDTO;
 import ma.chaima.msmateriel.DTOs.MaterielResponseDTO;
 import ma.chaima.msmateriel.Entities.Material;
-import org.mapstruct.Mapper;
-import org.mapstruct.Mapping;
-import org.mapstruct.factory.Mappers;
+import org.springframework.beans.BeanUtils;
+import org.springframework.stereotype.Component;
 
-@Mapper(componentModel = "spring")
-public interface MaterielMapper {
-    MaterielMapper INSTANCE = Mappers.getMapper(MaterielMapper.class);
+@Component
+public class MaterielMapper {
 
-    MaterielResponseDTO toResponseDto(Material materiel);
+    // Convertit l'entité Material en DTO de réponse
+    public MaterielResponseDTO toResponseDto(Material material) {
+        if (material == null) {
+            return null;
+        }
+        MaterielResponseDTO dto = new MaterielResponseDTO();
+        BeanUtils.copyProperties(material, dto);
+        return dto;
+    }
 
-    @Mapping(target = "id", ignore = true)
-    @Mapping(target = "etat", expression = "java(com.itloan.materiel.enums.EtatMateriel.DISPONIBLE)")
-    @Mapping(target = "createdAt", ignore = true)
-    @Mapping(target = "updatedAt", ignore = true)
-    @Mapping(target = "dateAcquisition", expression = "java(java.time.LocalDateTime.now())")
-    Material toEntityFromCreateRequest(CreateMaterielRequestDTO dto);
+    // Convertit le DTO de création en nouvelle entité Material
+    public Material toEntityFromCreateRequest(CreateMaterielRequestDTO dto) {
+        if (dto == null) {
+            return null;
+        }
+        Material material = new Material();
+        BeanUtils.copyProperties(dto, material);
+        // L'état par défaut (ex: DISPONIBLE) est souvent géré ici ou dans le service
+        return material;
+    }
 
-    @Mapping(target = "id", ignore = true)
-    @Mapping(target = "createdAt", ignore = true)
-    @Mapping(target = "updatedAt", ignore = true)
-    @Mapping(target = "dateAcquisition", ignore = true)
-    Material toEntityFromRequest(MaterielRequestDTO dto);
-
-    @Mapping(target = "createdAt", ignore = true)
-    @Mapping(target = "updatedAt", ignore = true)
-    @Mapping(target = "dateAcquisition", ignore = true)
-    void updateEntityFromRequest(MaterielRequestDTO dto, @org.mapstruct.MappingTarget Material materiel);
+    // Met à jour une entité existante avec les données du DTO de modification
+    public void updateEntityFromRequest(MaterielRequestDTO dto, Material material) {
+        if (dto == null || material == null) {
+            return;
+        }
+        // On copie les propriétés. On ignore "id" pour ne pas écraser l'ID de l'entité avec null ou une mauvaise valeur
+        BeanUtils.copyProperties(dto, material, "id");
+    }
 }
