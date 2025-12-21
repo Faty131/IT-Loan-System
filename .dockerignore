@@ -1,0 +1,25 @@
+# Ignorer les fichiers et dossiers suivants lors de la construction Docker
+target/
+*.class
+*.jar
+*.war
+*.ear
+*.log
+*.iml
+.idea/
+.vscode/
+.settings/
+.project
+.classpath
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+node_modules/
+.git/
+.gitignore
+README.md
+docker-compose.yml
+Dockerfile
+screenshots/

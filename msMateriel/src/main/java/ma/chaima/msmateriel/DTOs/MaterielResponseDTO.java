@@ -14,14 +14,10 @@ import ma.chaima.msmateriel.Enums.TypeMateriel;
 @AllArgsConstructor
 public class MaterielResponseDTO {
     private Long id;
-    private TypeMateriel type;
+    private TypeMateriel typeMateriel;
     private String marque;
     private String modele;
     private String numeroSerie;
-    private EtatMateriel etat;
+    private EtatMateriel etatMateriel;
     private String localisation;
-
-    public Material orElseThrow(Object o) {
-        return (Material) o;
-    }
 }

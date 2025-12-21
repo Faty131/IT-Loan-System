@@ -1,7 +1,6 @@
 package ma.chaima.msmateriel.Web;
 
 import lombok.RequiredArgsConstructor;
-import ma.chaima.msmateriel.DTOs.CreateMaterielRequestDTO;
 import ma.chaima.msmateriel.DTOs.MaterielRequestDTO;
 import ma.chaima.msmateriel.DTOs.MaterielResponseDTO;
 import ma.chaima.msmateriel.Enums.EtatMateriel;
@@ -21,7 +20,7 @@ public class MaterielController {
     private final MaterielService materielService;
 
     @PostMapping
-    public ResponseEntity<MaterielResponseDTO> createMateriel(@Validated @RequestBody CreateMaterielRequestDTO dto) {
+    public ResponseEntity<MaterielResponseDTO> createMateriel(@Validated @RequestBody MaterielRequestDTO dto) {
         MaterielResponseDTO created = materielService.createMateriel(dto);
         return ResponseEntity.status(HttpStatus.CREATED).body(created);
     }

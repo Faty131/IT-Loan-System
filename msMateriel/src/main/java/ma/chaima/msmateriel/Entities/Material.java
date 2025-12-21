@@ -21,12 +21,10 @@ public class Material {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
 
     private Long id;
-    private String type;
+    private TypeMateriel typeMateriel;
     private String marque;
     private String modele;
     private String numeroSerie;
     private String localisation;
-
-    private TypeMateriel typeMateriel;
     private EtatMateriel etatMateriel;
 }
