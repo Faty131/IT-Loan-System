@@ -8,7 +8,7 @@
         <version>3.3.5</version>
         <relativePath/>
     </parent>
-    <groupId>ma.chaima</groupId>
+    <groupId>ma</groupId>
     <artifactId>msEmploye</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <name>msEmploye</name>

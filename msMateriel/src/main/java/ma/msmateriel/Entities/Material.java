@@ -1,0 +1,30 @@
+package ma.msmateriel.Entities;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+import ma.msmateriel.Enums.EtatMateriel;
+import ma.msmateriel.Enums.TypeMateriel;
+
+@Entity
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
+@Builder
+public class Material {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+
+    private Long id;
+    private TypeMateriel typeMateriel;
+    private String marque;
+    private String modele;
+    private String numeroSerie;
+    private String localisation;
+    private EtatMateriel etatMateriel;
+}
