@@ -1,23 +1,29 @@
-# 🖥️ IT-Loan System - Système de Gestion de Prêts de Matériel Informatique
+# 🖥️ IT-Loan System
 
-## 🎯 Vue d'ensemble
+## 🎯 Système de Gestion des Prêts de Matériel Informatique
 
-IT-Loan System est une application de gestion de prêts de matériel informatique basée sur une architecture microservices. Le système permet de gérer:
-
-- 📦 Le parc informatique (PC, projecteurs, imprimantes, etc.)
-- 👥 Les emprunteurs (employés et étudiants)
-- 📋 Les prêts avec gestion des retours et pénalités
+IT-Loan System est une application de gestion des prêts de matériel informatique, conçue selon une architecture microservices.
+Elle permet de centraliser et d’automatiser la gestion du parc informatique, des emprunteurs et des opérations de prêt.
 
 ### Fonctionnalités principales
 
-- ✅ Gestion complète du matériel (CRUD)
-- ✅ Gestion des emprunteurs
-- ✅ Système de prêt avec suivi des retours
-- ✅ Détection automatique des retards
-- ✅ Historique des prêts
-- ✅ Architecture microservices avec Eureka Discovery
-- ✅ API Gateway centralisée
-- ✅ Conteneurisation Docker
+✅ Gestion complète du matériel (création, consultation, modification, suppression)
+
+✅ Gestion des emprunteurs
+
+✅ Système de prêt avec suivi des retours
+
+✅ Détection automatique des retards
+
+✅ Historique détaillé des prêts
+
+✅ Architecture microservices basée sur Spring Cloud
+
+✅ Eureka Discovery Server pour la découverte des services
+
+✅ API Gateway pour la centralisation des requêtes
+
+✅ Conteneurisation avec Docker
 
 
 ## Cloner le projet
